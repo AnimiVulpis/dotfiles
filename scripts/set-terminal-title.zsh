@@ -37,7 +37,7 @@ function set-terminal-title-precmd() {
     if [[ -n $SSH_CONNECTION || $P9K_SSH == 1 ]]; then
         _terminal_title='%n@${${${Z4H_SSH##*:}//\%/%%}:-%m}: %~'
     else
-       _terminal_title='%~'
+        _terminal_title='%~'
     fi
     [[ -z $_terminal_title ]] || set-terminal-title $_terminal_title
 }

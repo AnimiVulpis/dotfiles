@@ -10,7 +10,7 @@ check_subfolders_repo_status() {
     local subfolder_list=($(eza -D ./))
     local max_length=40 # Plus one char on each side makes 42^^
     for subfolder in ${subfolder_list[@]}; do
-        if (( ${#subfolder} > max_length )); then
+        if ((${#subfolder} > max_length)); then
             max_length=${#subfolder}
         fi
     done

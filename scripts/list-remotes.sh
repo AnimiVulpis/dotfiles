@@ -10,7 +10,7 @@ SEARCH_DIR="${1:-.}"
 echo "Scanning '$SEARCH_DIR' for Git repositories..."
 
 # Find all .git directories and process them
-fd --hidden --type directory '^.git$' ./ | sort |while read -r git_dir; do
+fd --hidden --type directory '^.git$' ./ | sort | while read -r git_dir; do
     repo_dir=$(dirname "$git_dir")
     echo " --- $repo_dir --- "
     git -C "$repo_dir" remote -v
