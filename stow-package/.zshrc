@@ -172,7 +172,18 @@ export LC_CTYPE="en_US.UTF-8"
 # Configure tlrc config location
 export TLRC_CONFIG="$XDG_CONFIG_HOME/tlrc/config.toml"
 
-# Load plugins.
+# Rex Ghostty shell integration for zsh (Ghostty does it automatically)
+_load_ghostty_rex_integration() {
+    local integration_path="${HOME}/Applications/Ghostty.app/Contents/Resources/ghostty/shell-integration/zsh/ghostty-integration"
+
+    if [[ "${TERM_PROGRAM}" == rex && -f "${integration_path}" ]]; then
+        builtin source "${integration_path}"
+    fi
+}
+_load_ghostty_rex_integration
+unset -f _load_ghostty_rex_integration
+
+# Load plugins
 source ~/external-repos/zsh-autosuggestions/zsh-autosuggestions.zsh
 source ~/external-repos/powerlevel10k/powerlevel10k.zsh-theme
 source ~/external-repos/ohmyzsh/plugins/sudo/sudo.plugin.zsh
