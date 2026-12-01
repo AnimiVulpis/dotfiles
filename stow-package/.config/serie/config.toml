@@ -1,3 +1,4 @@
 # serie config file. Link found here: https://github.com/lusingander/serie
 [core.option]
+protocol = "kitty"
 initial_selection = "head"
